@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)https://nyemmavv.gensparkspace.com/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civil War Quest — Mr. Gonzalez's Social Studies Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Civil War Quest_files/css2" rel="stylesheet">
+  <link rel="stylesheet" href="./Civil War Quest_files/all.min.css">
+  <link rel="stylesheet" href="./Civil War Quest_files/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: SPLASH / TITLE                                 -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-bg">
+      <div class="splash-stars"></div>
+    </div>
+    <div class="splash-content">
+      <div class="brand-badge">
+        <span class="brand-badge-dot"></span>
+        Mr. Gonzalez's Social Studies Academy
+      </div>
+      <h1 class="splash-title">Civil War<br><span class="title-accent">Quest</span></h1>
+      <p class="splash-sub">From the causes of war to Reconstruction — master it all.</p>
+      <div class="splash-details">
+        <span class="detail-chip"><i class="fas fa-map"></i> 5 Worlds</span>
+        <span class="detail-chip"><i class="fas fa-star"></i> 23 Lessons</span>
+        <span class="detail-chip"><i class="fas fa-trophy"></i> Earn Badges</span>
+      </div>
+      <button class="btn-primary btn-xl" id="btn-start">
+        <i class="fas fa-play"></i> Start Your Quest
+      </button>
+      <button class="btn-ghost" id="btn-howto">
+        <i class="fas fa-question-circle"></i> How to Play
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: HOW TO PLAY                                    -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="screen-howto" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="howto-back"><i class="fas fa-arrow-left"></i></button>
+      <h2>How to Play</h2>
+    </div>
+    <div class="howto-grid">
+      <div class="howto-card">
+        <div class="howto-icon" style="background:#14B8B0;">📖</div>
+        <h3>1. Learn</h3>
+        <p>Read the lesson to learn the facts. Key words are bolded so you can spot them fast.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-icon" style="background:#7C3AED;">🧠</div>
+        <h3>2. Quiz</h3>
+        <p>Answer 5 multiple choice questions. Get 4 or more right to pass and unlock the next world!</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-icon" style="background:#FF4FA3;">⭐</div>
+        <h3>3. Earn Stars</h3>
+        <p>Score 5/5 for 3 stars. Score 4/5 for 2 stars. Each world has its own star rating.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-icon" style="background:#D4A017;">🏆</div>
+        <h3>4. Collect Badges</h3>
+        <p>Complete each world to earn a special badge. Finish all 5 worlds to become a Civil War Expert!</p>
+      </div>
+    </div>
+    <div class="howto-note">
+      <i class="fas fa-lightbulb"></i>
+      <span>Check the <strong>Timeline</strong> anytime to see all major events in order!</span>
+    </div>
+    <button class="btn-primary" id="howto-play-btn"><i class="fas fa-play"></i> Let's Play!</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: WORLD MAP                                      -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="screen-worldmap" class="screen">
+    <header class="map-header">
+      <div class="map-header-left">
+        <div class="map-logo">⚔️</div>
+        <div>
+          <div class="map-title">Civil War Quest</div>
+          <div class="map-subtitle">Mr. Gonzalez's Academy</div>
+        </div>
+      </div>
+      <div class="map-header-right">
+        <div class="player-stats">
+          <div class="stat-pill" id="stat-stars">
+            <i class="fas fa-star"></i> <span id="total-stars">0</span>
+          </div>
+          <div class="stat-pill" id="stat-badges">
+            <i class="fas fa-trophy"></i> <span id="total-badges">0</span>/5
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="map-tabs">
+      <button class="map-tab active" data-tab="worlds"><i class="fas fa-map"></i> Worlds</button>
+      <button class="map-tab" data-tab="timeline"><i class="fas fa-stream"></i> Timeline</button>
+      <button class="map-tab" data-tab="glossary"><i class="fas fa-book"></i> Glossary</button>
+      <button class="map-tab" data-tab="badges"><i class="fas fa-medal"></i> Badges</button>
+    </nav>
+
+    <!-- Tab: Worlds -->
+    <div class="tab-panel active" id="tab-worlds">
+      <div class="worlds-path" id="worlds-container">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- Tab: Timeline -->
+    <div class="tab-panel" id="tab-timeline">
+      <div class="timeline-header">
+        <h2>Civil War Timeline</h2>
+        <p>All major events from start to finish</p>
+      </div>
+      <div class="timeline-filters">
+        <button class="filter-btn active" data-filter="all">All Events</button>
+        <button class="filter-btn" data-filter="causes">Road to War</button>
+        <button class="filter-btn" data-filter="war">War Years</button>
+        <button class="filter-btn" data-filter="people">Key People</button>
+        <button class="filter-btn" data-filter="end">War Ends</button>
+        <button class="filter-btn" data-filter="reconstruction">Reconstruction</button>
+      </div>
+      <div class="timeline-track" id="timeline-container">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- Tab: Glossary -->
+    <div class="tab-panel" id="tab-glossary">
+      <div class="timeline-header">
+        <h2>Key Terms Glossary</h2>
+        <p>All vocabulary words in one place</p>
+      </div>
+      <div class="glossary-search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" id="glossary-search" placeholder="Search terms...">
+      </div>
+      <div class="glossary-grid" id="glossary-container">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- Tab: Badges -->
+    <div class="tab-panel" id="tab-badges">
+      <div class="timeline-header">
+        <h2>Your Badges</h2>
+        <p>Complete each world to earn a badge</p>
+      </div>
+      <div class="badges-grid" id="badges-container">
+        <!-- Injected by JS -->
+      </div>
+      <div class="total-progress-wrap">
+        <div class="total-progress-label">
+          <span>Overall Progress</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="total-progress-bar">
+          <div class="total-progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: WORLD LOBBY                                    -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="screen-worldlobby" class="screen">
+    <div class="lobby-header" id="lobby-header">
+      <button class="btn-back" id="lobby-back"><i class="fas fa-arrow-left"></i></button>
+      <div class="lobby-title-block">
+        <div class="lobby-icon" id="lobby-icon"></div>
+        <div>
+          <h2 id="lobby-world-title"></h2>
+          <p id="lobby-world-desc"></p>
+        </div>
+      </div>
+      <div class="lobby-stars" id="lobby-stars"></div>
+    </div>
+    <div class="lobby-lessons" id="lobby-lessons">
+      <!-- Injected by JS -->
+    </div>
+    <div class="lobby-actions">
+      <button class="btn-primary" id="btn-take-quiz">
+        <i class="fas fa-bolt"></i> Take the Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: LESSON READER                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="screen-lesson" class="screen">
+    <div class="lesson-topbar">
+      <button class="btn-back" id="lesson-back"><i class="fas fa-arrow-left"></i></button>
+      <div class="lesson-progress-wrap">
+        <div class="lesson-progress-bar">
+          <div class="lesson-progress-fill" id="lesson-progress-fill"></div>
+        </div>
+        <span class="lesson-progress-label" id="lesson-progress-label"></span>
+      </div>
+    </div>
+    <article class="lesson-body" id="lesson-body">
+      <!-- Injected by JS -->
+    </article>
+    <div class="lesson-terms-section" id="lesson-terms-section">
+      <h4><i class="fas fa-key"></i> Key Terms</h4>
+      <div class="lesson-terms-list" id="lesson-terms-list">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+    <div class="lesson-nav">
+      <button class="btn-ghost" id="lesson-prev"><i class="fas fa-chevron-left"></i> Previous</button>
+      <button class="btn-primary" id="lesson-next">Next <i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: QUIZ                                           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-topbar">
+      <button class="btn-back" id="quiz-back"><i class="fas fa-times"></i></button>
+      <div class="quiz-meta" id="quiz-meta"></div>
+      <div class="quiz-score-pill" id="quiz-score-pill">
+        <i class="fas fa-star"></i> <span id="quiz-score-display">0</span>
+      </div>
+    </div>
+    <div class="quiz-progress-bar-wrap">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+    </div>
+    <div class="quiz-card" id="quiz-card">
+      <div class="quiz-q-number" id="quiz-q-number"></div>
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+    <div class="quiz-feedback hidden" id="quiz-feedback">
+      <div class="feedback-icon" id="feedback-icon"></div>
+      <div class="feedback-text" id="feedback-text"></div>
+      <button class="btn-primary" id="btn-next-q">Next Question <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  SCREEN: QUIZ RESULTS                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="screen-results" class="screen">
+    <div class="results-wrap">
+      <div class="results-emoji" id="results-emoji"></div>
+      <h2 class="results-title" id="results-title"></h2>
+      <p class="results-subtitle" id="results-subtitle"></p>
+      <div class="results-stars" id="results-stars"></div>
+      <div class="results-score-card">
+        <div class="score-big" id="score-big"></div>
+        <div class="score-label">out of <span id="score-total"></span> questions</div>
+      </div>
+      <div class="badge-earned hidden" id="badge-earned">
+        <div class="badge-earned-icon" id="badge-earned-icon"></div>
+        <div class="badge-earned-label">Badge Unlocked! 🎉</div>
+        <div class="badge-earned-name" id="badge-earned-name"></div>
+      </div>
+      <div class="results-actions">
+        <button class="btn-ghost" id="btn-retry-quiz"><i class="fas fa-redo"></i> Try Again</button>
+        <button class="btn-primary" id="btn-next-world"><i class="fas fa-map"></i> World Map</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  MODAL: GLOSSARY TERM DETAIL                            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./Civil War Quest_files/content.js.download"></script>
+  <script src="./Civil War Quest_files/game.js.download"></script>
+
+
+</body></html>
